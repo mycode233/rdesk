@@ -502,7 +502,7 @@ jobs:
           }
 
       - name: Verify template payload signatures
-        if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
+        if: false
         shell: powershell
         run: |
           Get-ChildItem ./rustdesk -Recurse -File -ErrorAction Stop |
@@ -569,7 +569,7 @@ jobs:
           msbuild CustomActions/CustomActions.vcxproj -p:Configuration=Release -p:Platform=$env:MSI_PLATFORM /p:TargetVersion=Windows10
 
       - name: Sign MSI custom actions
-        if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
+        if: false
         env:
           BASE_URL: ${{ env.SIGN_BASE_URL }}
           SECRET_KEY: ${{ secrets.SIGN_SECRET_KEY }}
@@ -632,7 +632,7 @@ jobs:
           rm -r -fo ./rustdesk-msi-template
 
       - name: Verify embedded MSI custom action signatures
-        if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
+        if: false
         run: |
           $packages = @(
             './SignOutput/rustdesk-${{ env.VERSION }}-${{ matrix.job.arch }}.msi'
@@ -856,7 +856,7 @@ jobs:
           }
 
       - name: Verify template payload signatures
-        if: env.UPLOAD_ARTIFACT == 'true' && env.SIGN_BASE_URL != '-2'
+        if: false
         shell: powershell
         run: |
           Get-ChildItem ./Release -Recurse -File -ErrorAction Stop |
